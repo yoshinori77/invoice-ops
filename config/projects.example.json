@@ -1,0 +1,43 @@
+{
+  "defaults": {
+    "timezone": "Asia/Tokyo",
+    "evidence_dir": "data/evidence",
+    "freee_redirect_uri": "http://localhost:8765/freee/oauth/callback",
+    "freee_company_id": null
+  },
+  "slack_workspaces": {
+    "example_workspace": {
+      "token_env": "SLACK_TOKEN_EXAMPLE",
+      "team_domain": "example"
+    }
+  },
+  "projects": {
+    "example": {
+      "display_name": "Example Project",
+      "slack_workspace": "example_workspace",
+      "slack_source": "chrome_cdp",
+      "slack_channel_id": "C0123456789",
+      "slack_team_id": "T0123456789",
+      "slack_channel_name": "times-example",
+      "slack_search_query": "in:#{channel_name} \"稼働時間\" after:{month_start} before:{month_end}",
+      "slack_user_ids": [],
+      "report_keywords": ["稼働", "勤務報告"],
+      "hour_pattern": "(?P<hours>[0-9]+(?:\\.[0-9]+)?)\\s*(?:h|時間)",
+      "date_pattern": "(?P<date>20[0-9]{2}[-/][0-9]{1,2}[-/][0-9]{1,2})",
+      "freee": {
+        "partner_id": null,
+        "invoice_template_id": null,
+        "payload_verified": false,
+        "line_item_name": "データ基盤支援",
+        "unit": "時間",
+        "unit_price": 10000,
+        "tax_rate": 0.1,
+        "payment_due_days": 30
+      },
+      "automation": {
+        "min_entries": 1,
+        "min_hours": 1
+      }
+    }
+  }
+}
